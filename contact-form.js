@@ -44,7 +44,10 @@ fields.forEach((field) => {
 			return;
 		}
 
-		updateField(field);
+		const error = document.querySelector(`#${field.id.replace("contact-", "")}-error`);
+		error.textContent = "";
+		error.hidden = true;
+		field.removeAttribute("aria-invalid");
 		errorSummary.hidden = fields.every((item) => item.validity.valid);
 	});
 });
